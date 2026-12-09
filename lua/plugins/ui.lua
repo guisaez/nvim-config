@@ -239,23 +239,23 @@ return {
 		priority = 1000,
 		config = function()
 			require("catppuccin").setup({
-				flavour = "macchiato",
+				flavour = "mocha",
 			})
 			-- vim.cmd.colorscheme("catppuccin-nvim")
 		end,
 	},
-    {
-        "rmehri01/onenord.nvim",
-        priority = 1000,
-        config = function()
-            -- onenord's setup() applies the colorscheme itself as a side effect
-            -- (unlike the others here) — keep it commented out or it will win
-            -- over whichever theme is active below, regardless of load order.
-            -- require("onenord").setup({
-            --     styles = {
-            --         comments = "italic"
-            --     }
-            -- })
-        end
-    },
+	{
+		"rmehri01/onenord.nvim",
+		priority = 1000,
+		config = function()
+			-- onenord's setup() applies the colorscheme itself as a side effect
+			-- (unlike the others here) — keep it commented out or it will win
+			-- over whichever theme is active below, regardless of load order.
+			-- require("onenord").setup({
+			--     styles = {
+			--         comments = "italic"
+			--     }
+			-- })
+		end,
+	},
 }

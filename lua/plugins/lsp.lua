@@ -136,8 +136,7 @@ return {
 			vim.lsp.config("*", { capabilities = capabilities })
 
 			local nvim_profiles = os.getenv("NVIM_PROFILES") or ""
-			local beam_active = nvim_profiles == "all"
-				or nvim_profiles:find("beam", 1, true) ~= nil
+			local beam_active = nvim_profiles == "all" or nvim_profiles:find("beam", 1, true) ~= nil
 
 			local mason_install = { "lua_ls" }
 			if beam_active then
@@ -266,4 +265,18 @@ return {
 			default_mappings = false, -- we set our own via LspAttach
 		},
 	},
+
+	{
+		"nvim-java/nvim-java",
+		ft = "java",
+		enabled = function()
+			local nvim_profiles = os.getenv("NVIM_PROFILES") or ""
+			return nvim_profiles == "all" or nvim_profiles:find("java", 1, true) ~= nil
+		end,
+		config = function()
+			require("java").setup()
+			vim.lsp.enable("jdtls")
+		end,
+	},
+	{ "andreshazard/vim-freemarker" },
 }
